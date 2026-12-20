@@ -32,6 +32,8 @@ private:
     std::vector<Bullet> bullets;    //  弾
     bool isShooting = false;        //  発射中フラグ
     int shotCooldown = 0;           //  連射間隔カウンタ
+    int aimX = 0;
+    int aimY = 0;
 
 public:
 

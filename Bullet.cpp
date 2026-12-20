@@ -8,8 +8,7 @@ namespace
 
 // dirX, dirY は正規化済みの方向ベクトル
 Bullet::Bullet(float startX, float startY, float dirX, float dirY)
-	: x(startX), y(startY)
-	, vx(dirX* BULLET_SPEED), vy(dirY* BULLET_SPEED)
+	: x(startX), y(startY), vx(dirX* BULLET_SPEED), vy(dirY* BULLET_SPEED)
 {
 }
 
@@ -29,5 +28,5 @@ void Bullet::Update()
 
 void Bullet::Draw() const
 {
-	DrawCircleAA(x, y, RADIUS, 16, GetColor(255, 255, 0), TRUE);
+	DrawCircleAA(x, y, RADIUS, 5, GetColor(255, 255, 0), TRUE);
 }
