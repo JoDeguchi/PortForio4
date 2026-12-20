@@ -23,6 +23,9 @@
     <Filter Include="ソース ファイル\Gimmic">
       <UniqueIdentifier>{50166adc-5bd3-4a92-9662-e1ce7b71eecb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Bullet">
+      <UniqueIdentifier>{590c7adb-7a4f-4eb6-9c89-12183f5a8cf8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameManager.cpp">
@@ -48,6 +51,9 @@
     </ClCompile>
     <ClCompile Include="Gimmic.cpp">
       <Filter>ソース ファイル\Gimmic</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>ソース ファイル\Bullet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -86,6 +92,9 @@
     </ClInclude>
     <ClInclude Include="Gimmic.h">
       <Filter>ソース ファイル\Gimmic</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>ソース ファイル\Bullet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

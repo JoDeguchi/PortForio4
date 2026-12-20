@@ -7,6 +7,7 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "Gimmic.h"
+#include "Bullet.h" 
 
 class StartGameState :public GameState
 {
@@ -20,6 +21,7 @@ private:
     };
 
     KeyReader key;
+    MouseReader mouse;              //  マウス
 
     std::vector<GraphDraw> graphs;  //  描画する画像をまとめて
 
@@ -27,6 +29,10 @@ private:
     std::vector<Enemy> enemys;       //  敵　複数体
     Gimmic gimmic;
     
+    std::vector<Bullet> bullets;    //  弾
+    bool isShooting = false;        //  発射中フラグ
+    int shotCooldown = 0;           //  連射間隔カウンタ
+
 public:
 
     StartGameState(GameManager* mgr)
