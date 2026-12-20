@@ -39,9 +39,13 @@ public:
 			{
 				keyPress = true;
 			}
+			
 		}
 
 	}
+
+	
+	
 
 	//	なにかでもキーを"押した瞬間"の結果を返す
 	bool AnyKeyDown() const

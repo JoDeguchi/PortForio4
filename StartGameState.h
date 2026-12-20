@@ -4,7 +4,9 @@
 #include <vector>
 #include "MouseReader.h"
 #include "Graph.h"
-
+#include "Player.h"
+#include "Enemy.h"
+#include "Gimmic.h"
 
 class StartGameState :public GameState
 {
@@ -20,6 +22,10 @@ private:
     KeyReader key;
 
     std::vector<GraphDraw> graphs;  //  描画する画像をまとめて
+
+    Player player;                  //  プレイヤー
+    std::vector<Enemy> enemys;       //  敵　複数体
+    Gimmic gimmic;
     
 public:
 

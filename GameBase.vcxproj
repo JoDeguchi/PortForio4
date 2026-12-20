@@ -136,6 +136,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="EndingState.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Gimmic.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="StartGameState.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="TitleState.cpp" />
@@ -144,9 +147,12 @@
   <ItemGroup>
     <ClInclude Include="Config.h" />
     <ClInclude Include="EndingState.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Gimmic.h" />
     <ClInclude Include="Graph.h" />
     <ClInclude Include="KeyReader.h" />
     <ClInclude Include="MouseReader.h" />
+    <ClInclude Include="Player.h" />
     <ClInclude Include="StartGameState.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameState.h" />

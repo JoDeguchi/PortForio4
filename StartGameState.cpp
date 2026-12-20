@@ -8,10 +8,18 @@ void StartGameState::Init()
 {
 
 	graphs.push_back(GraphDraw("data/haikei.png", 0, 0));		//	背景
-	graphs.push_back(GraphDraw("data/Red.png", 410, 280));		//	赤ボタン
-	graphs.push_back(GraphDraw("data/Blue.png", 410, 620));		//	青ボタン
-	graphs.push_back(GraphDraw("data/Green.png", 1180, 280));	//	緑ボタン
-	graphs.push_back(GraphDraw("data/Yellow.png", 1180, 620));	//	黄ボタン
+	
+	// ギミック初期化
+	gimmic.Init();
+
+	player = Player(200, 500);
+
+	enemys.push_back(Enemy(1500, 300,false));
+	enemys.push_back(Enemy(1550, 320, false));
+	enemys.push_back(Enemy(1500, 720, false));
+	enemys.push_back(Enemy(1550, 700, false));
+	enemys.push_back(Enemy(1550, 750,true));
+
 }
 
 void StartGameState::Input()
@@ -21,7 +29,9 @@ void StartGameState::Input()
 
 void StartGameState::Update()
 {
-	
+	player.Move();
+	// ギミック更新
+	gimmic.Update(player.GetX(), player.GetY());
 }
 
 void StartGameState::Draw()
@@ -29,5 +39,16 @@ void StartGameState::Draw()
 	for(const auto& graph : graphs)
 	{
 		graph.Draw();
+	}
+
+	// ギミック
+	gimmic.Draw();
+
+	player.Draw();
+	
+
+	for (const auto& enemy : enemys)
+	{
+		enemy.Draw();
 	}
 }
