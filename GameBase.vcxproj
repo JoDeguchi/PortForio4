@@ -106,7 +106,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>dxlib</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -124,7 +124,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>dxlib</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -135,18 +135,26 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="EndingState.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Gimmic.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="StartGameState.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="TitleState.cpp" />
     <ClCompile Include="WinMain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bullet.h" />
     <ClInclude Include="Config.h" />
     <ClInclude Include="EndingState.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Gimmic.h" />
     <ClInclude Include="Graph.h" />
     <ClInclude Include="KeyReader.h" />
     <ClInclude Include="MouseReader.h" />
+    <ClInclude Include="Player.h" />
     <ClInclude Include="StartGameState.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameState.h" />

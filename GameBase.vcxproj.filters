@@ -14,6 +14,18 @@
     <Filter Include="ソース ファイル\Input">
       <UniqueIdentifier>{46fd9cda-77ca-4ae0-96ed-d597a6d680ff}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Player">
+      <UniqueIdentifier>{014ea0fb-8059-4ee5-a23c-7d9a486b7b32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Enemy">
+      <UniqueIdentifier>{4d591eb0-9fab-49b5-bd23-f49ac65728cf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Gimmic">
+      <UniqueIdentifier>{50166adc-5bd3-4a92-9662-e1ce7b71eecb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Bullet">
+      <UniqueIdentifier>{590c7adb-7a4f-4eb6-9c89-12183f5a8cf8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameManager.cpp">
@@ -30,6 +42,18 @@
     </ClCompile>
     <ClCompile Include="TitleState.cpp">
       <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>ソース ファイル\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>ソース ファイル\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Gimmic.cpp">
+      <Filter>ソース ファイル\Gimmic</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>ソース ファイル\Bullet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -59,6 +83,18 @@
     </ClInclude>
     <ClInclude Include="Graph.h">
       <Filter>ソース ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>ソース ファイル\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>ソース ファイル\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Gimmic.h">
+      <Filter>ソース ファイル\Gimmic</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>ソース ファイル\Bullet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
