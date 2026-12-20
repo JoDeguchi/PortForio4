@@ -52,53 +52,52 @@ void StartGameState::Update()
 		aimX = mouse.GetX();
 		aimY = mouse.GetY();
 	}
-
 	if (mouse.PressRight()) isShooting = false;
 
+	//	０になったら発射
 	if (shotCooldown > 0) shotCooldown--;
 
+	//	射撃可能のときかつクールダウンが０のとき
 	if (isShooting && shotCooldown <= 0)
 	{
 		//　照準固定する
 		float dx = (float)(aimX - player.GetX());
 		float dy = (float)(aimY - player.GetY());
-
+		//	ベクトル正規化
 		float len = std::sqrt(dx * dx + dy * dy);
 
 		if (len > 0.0f)   // カーソルがプレイヤーと重なっている時は撃たない
 		{
+			//	プレイヤーの手前から
 			bullets.emplace_back((float)player.GetX(), (float)player.GetY(),
 				dx / len, dy / len);
+			//	クールダウンに
 			shotCooldown = SHOT_INTERVAL;
 		}
 	}
 
-	// 弾の更新と画面外の弾の削除
+	// 弾の更新
 	for (auto& b : bullets) b.Update();
-	bullets.erase(
-		std::remove_if(bullets.begin(), bullets.end(),
-			[](const Bullet& b) { return !b.IsAlive(); }),
-		bullets.end());
+	//	死んだ弾の削除
+	std::erase_if(bullets, [](const Bullet& b) { return !b.IsAlive(); });
 }
 
 void StartGameState::Draw()
 {
+	//	背景とか
 	for(const auto& graph : graphs)
 	{
 		graph.Draw();
 	}
-
 	// ギミック
 	gimmic.Draw();
-
+	//	プレイヤー
 	player.Draw();
-	
-
+	//	敵
 	for (const auto& enemy : enemys)
 	{
 		enemy.Draw();
 	}
-
 	// 弾
 	for (const auto& b : bullets) b.Draw();
 
@@ -106,6 +105,7 @@ void StartGameState::Draw()
 	int mx = isShooting ? aimX : mouse.GetX();
 	int my = isShooting ? aimY : mouse.GetY();
 
+	//	照準の描画
 	unsigned int col = isShooting ? GetColor(255, 60, 60) : GetColor(255, 255, 255);
 	DrawCircle(mx, my, 12, col, FALSE);
 	DrawLine(mx - 18, my, mx + 18, my, col);
