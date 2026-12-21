@@ -21,7 +21,6 @@ void Enemy::SetPos(int x, int y)
 
 void Enemy::Move()
 {
-	
 
 }
 

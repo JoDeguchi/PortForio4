@@ -1,10 +1,18 @@
 ﻿#include "Player.h"
 #include "Dxlib.h"
 #include <cmath>
+#include <algorithm>
 
 namespace
 {
 	constexpr float MOVE_SPEED = 3.0f;
+	constexpr int PLAYER_RADIUS = 25;
+
+	//	移動可能範囲
+	constexpr int AREA_LEFT = 120;
+	constexpr int AREA_TOP = 250;
+	constexpr int AREA_RIGHT = 1550;
+	constexpr int AREA_BOTTOM = 770;
 }
 
 Player::Player(int x,int y)
@@ -36,6 +44,10 @@ void Player::Move()
 		pos_x += (int)((mvx / len) * MOVE_SPEED);
 		pos_y += (int)((mvy / len) * MOVE_SPEED);
 	}
+
+	//	移動範囲の制限（円が四角形からはみ出さないようにする）
+	pos_x = std::clamp(pos_x, AREA_LEFT + PLAYER_RADIUS, AREA_RIGHT - PLAYER_RADIUS);
+	pos_y = std::clamp(pos_y, AREA_TOP + PLAYER_RADIUS, AREA_BOTTOM - PLAYER_RADIUS);
 
 }
 

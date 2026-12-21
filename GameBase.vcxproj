@@ -136,10 +136,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="Collision.cpp" />
     <ClCompile Include="EndingState.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Gimmic.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Room.cpp" />
     <ClCompile Include="StartGameState.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="TitleState.cpp" />
@@ -155,6 +157,7 @@
     <ClInclude Include="KeyReader.h" />
     <ClInclude Include="MouseReader.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Room.h" />
     <ClInclude Include="StartGameState.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameState.h" />

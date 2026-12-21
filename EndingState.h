@@ -9,6 +9,7 @@ private:
 
     KeyReader key;
 
+
 public:
 
     EndingState(GameManager* manager) : GameState(manager) {}

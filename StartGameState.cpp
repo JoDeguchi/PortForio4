@@ -11,10 +11,14 @@ namespace
 	constexpr int SHOT_INTERVAL = 20;   // 連射間隔（フレーム）
 }
 
+StartGameState::~StartGameState()
+{
+
+}
+
 void StartGameState::Init()
 {
-	//	背景
-	graphs.push_back(GraphDraw("data/haikei.png", 0, 0));		
+	room.Init();
 	// ギミック
 	gimmic.Init();
 	//	プレイヤー
@@ -84,11 +88,8 @@ void StartGameState::Update()
 
 void StartGameState::Draw()
 {
-	//	背景とか
-	for(const auto& graph : graphs)
-	{
-		graph.Draw();
-	}
+	//	背景マップ
+	room.Draw();
 	// ギミック
 	gimmic.Draw();
 	//	プレイヤー

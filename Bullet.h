@@ -5,7 +5,7 @@ class Bullet
 private:
 	float x, y;     // 座標
 	float vx, vy;   // 速度
-	//	画面外にいったら消す用の変数
+	//	壁にあたったら消す
 	bool alive = true;
 
 public:
@@ -14,6 +14,7 @@ public:
 	void Update();
 	void Draw() const;
 
+	//	壁にあたったら消す
 	bool IsAlive() const { return alive; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }

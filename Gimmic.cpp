@@ -2,6 +2,12 @@
 #include <cmath>
 #include <cstdio>
 
+namespace
+{
+    //  
+    constexpr int ERROR_TIMER = 20;
+}
+
 // デストラクタ
 Gimmic::~Gimmic()
 {
@@ -63,8 +69,11 @@ void Gimmic::Init()
         buttons.push_back(button);
     }
 
+
     currentStep = 0;
     isClear = false;
+    failed = false;
+    failed_timer = 0;
 }
 
 void Gimmic::DrawInputOrder() const
@@ -127,6 +136,16 @@ bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
 // 更新処理
 void Gimmic::Update(int playerX, int playerY)
 {
+    // 警告表示のカウントダウン
+    if (failed)
+    {
+        failed_timer--;
+        if (failed_timer <= 0)
+        {
+            failed = false;
+        }
+    }
+
     //  ギミッククリア済みなら関数
     if (isClear) { return; }
 
@@ -162,11 +181,17 @@ void Gimmic::Update(int playerX, int playerY)
                 {
                     b.pushed = false;
                 }
+
+                //  失敗演出
+                failed = true;
+                failed_timer = ERROR_TIMER;
             }
 
             break;
         }
     }
+
+  
 }
 
 
@@ -196,6 +221,18 @@ void Gimmic::Draw() const
             GetColor(255, 255, 0)
         );
     }
+
+    if (failed) {
+
+        // 残り時間に応じてだんだん薄くなる(最大150)
+        int alpha = 110 *failed_timer / ERROR_TIMER;
+
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+        DrawFillBox(0, 0, 1700, 1000, GetColor(255, 0, 0));
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+    }
+
+    
 
     // 押した順番を表示
     DrawInputOrder();

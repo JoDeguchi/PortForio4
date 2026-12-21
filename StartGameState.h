@@ -8,6 +8,7 @@
 #include "Enemy.h"
 #include "Gimmic.h"
 #include "Bullet.h" 
+#include "Room.h"
 
 class StartGameState :public GameState
 {
@@ -20,27 +21,31 @@ private:
         GAMEOVER,   //　ゲームオーバー  
     };
 
+    //  キー
     KeyReader key;
-    MouseReader mouse;              //  マウス
-
-    std::vector<GraphDraw> graphs;  //  描画する画像をまとめて
-
-    Player player;                  //  プレイヤー
-    std::vector<Enemy> enemys;       //  敵　複数体
+    //  マウス
+    MouseReader mouse;             
+    //  プレイヤー
+    Player player;     
+    //  敵　複数体
+    std::vector<Enemy> enemys;    
+    //  ギミック
     Gimmic gimmic;
-    
-    std::vector<Bullet> bullets;    //  弾
+    //  弾
+    std::vector<Bullet> bullets;   
     bool isShooting = false;        //  発射中フラグ
     int shotCooldown = 0;           //  連射間隔カウンタ
     int aimX = 0;
     int aimY = 0;
+    //  背景マップ
+    Room room;                     
 
 public:
 
     StartGameState(GameManager* mgr)
         :GameState(mgr){}
 
-   // ~StartGameState();
+    ~StartGameState();
 
     void Init() override;
     void Input()override;

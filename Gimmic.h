@@ -37,6 +37,11 @@ private:
     // プレイヤーとの当たり判定
     bool CheckCollision(int playerX, int playerY, const Button& button);
 
+    //  ギミック解除失敗したか
+    bool failed = false;
+    //  警告タイマー
+    int failed_timer = 0;
+
 public:
 
     Gimmic() {};
