@@ -1,4 +1,4 @@
-﻿#include "Gimmic.h"
+﻿#include "ButtonGimmic.h"
 #include <cmath>
 #include <cstdio>
 
@@ -9,7 +9,7 @@ namespace
 }
 
 // デストラクタ
-Gimmic::~Gimmic()
+ButtonGimmic::~ButtonGimmic()
 {
     for (auto& button : buttons)
     {
@@ -21,7 +21,7 @@ Gimmic::~Gimmic()
 }
 
 // 初期化
-void Gimmic::Init()
+void ButtonGimmic::Init()
 {
     //  各ボタンにデータをいれる
     LoadBottan();
@@ -33,7 +33,7 @@ void Gimmic::Init()
     failed_timer = 0;
 }
 
-void Gimmic::LoadBottan()
+void ButtonGimmic::LoadBottan()
 {
     //  再初期化時の画像開放
     for (auto& button : buttons)
@@ -91,7 +91,7 @@ void Gimmic::LoadBottan()
 
 
 
-void Gimmic::ResetProgress()
+void ButtonGimmic::ResetProgress()
 {
     //  ０から開始
     currentStep = 0;
@@ -104,7 +104,7 @@ void Gimmic::ResetProgress()
 
 
 // 更新処理
-void Gimmic::Update(int playerX, int playerY)
+void ButtonGimmic::Update(int playerX, int playerY)
 {
     //  ギミック解除済みなら関数から抜ける
     if (isClear) return;
@@ -113,7 +113,7 @@ void Gimmic::Update(int playerX, int playerY)
 }
 
 
-void Gimmic::UpdateFailedTimer()
+void ButtonGimmic::UpdateFailedTimer()
 {
     // 警告表示のカウントダウン
     if (failed)
@@ -126,7 +126,7 @@ void Gimmic::UpdateFailedTimer()
     }
 }
 
-bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
+bool ButtonGimmic::CheckCollision(int playerX, int playerY, const Button& button)
 {
     // ボタンの中心座標
     int centerX = button.pos_x + button.width / 2;
@@ -141,7 +141,7 @@ bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
     return distance <=30;
 }
 
-void Gimmic::HandleButtonInput(int playerX,int playerY)
+void ButtonGimmic::HandleButtonInput(int playerX,int playerY)
 {
     for (int i = 0; i < buttons.size(); i++)
     {
@@ -159,7 +159,7 @@ void Gimmic::HandleButtonInput(int playerX,int playerY)
 }
 
 
-void Gimmic::PressButton(int index)
+void ButtonGimmic::PressButton(int index)
 {
     //  押したボタンが順番通りであっていたら
     if (index == correctAnser[currentStep])
@@ -186,56 +186,31 @@ void Gimmic::PressButton(int index)
 }
 
 
-
-
-void Gimmic::DrawInputOrder() const
-{
-    int x = 1400;
-    int y = 30;
-
-    DrawString(x, y, "Switch Order", GetColor(255, 255, 255));
-
-    const char* colorNames[4] =
-    {
-        "RED",
-        "BLUE",
-        "GREEN",
-        "YELLOW"
-    };
-
-    for (int i = 0; i < 4; i++)
-    {
-        char text[64];
-
-        if (i < currentStep)
-        {
-            int buttonIndex = correctAnser[i];
-
-            sprintf_s(text, "%d. %s", i + 1, colorNames[buttonIndex]);
-        }
-        else
-        {
-            sprintf_s(text, "%d. ---", i + 1);
-        }
-
-        DrawString(x, y + 50 + i * 50, text, GetColor(255, 255, 255));
-    }
-}
-
-
 // 描画処理
-void Gimmic::Draw() const
+void ButtonGimmic::Draw() const
 {
     for (const auto& button : buttons)
     {
         if (button.graph_hnd != -1)
         {
-            DrawGraph(
-                button.pos_x,
-                button.pos_y,
-                button.graph_hnd,
-                TRUE
-            );
+            //  押されたら縮小。ミスなら戻す
+            float scale = button.pushed ? 0.85f : 1.0f;
+
+            int w = static_cast<int>(button.width * scale);
+            int h = static_cast<int>(button.height * scale);
+
+            //  中央を維持しながら縮小
+            int x = button.pos_x + (button.width - w) / 2;
+            int y = button.pos_y + (button.height- h) / 2;
+
+            DrawExtendGraph(x, y, x + w, y + h,
+                button.graph_hnd, TRUE);
+            
+            if (button.pushed)
+            {
+                DrawCircle(x+45, y+45, 80, GetColor(0, 200, 0), false, 5);
+            }
+           
         }
     }
 
@@ -259,9 +234,4 @@ void Gimmic::Draw() const
         DrawFillBox(0, 0, 1700, 1000, GetColor(255, 0, 0));
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
     }
-
-    
-
-    // 押した順番を表示
-    DrawInputOrder();
 }

@@ -139,7 +139,8 @@
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="EndingState.cpp" />
     <ClCompile Include="Enemy.cpp" />
-    <ClCompile Include="Gimmic.cpp" />
+    <ClCompile Include="ButtonGimmic.cpp" />
+    <ClCompile Include="MachineGimmic.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Room.cpp" />
     <ClCompile Include="StartGameState.cpp" />
@@ -152,9 +153,10 @@
     <ClInclude Include="Config.h" />
     <ClInclude Include="EndingState.h" />
     <ClInclude Include="Enemy.h" />
-    <ClInclude Include="Gimmic.h" />
+    <ClInclude Include="ButtonGimmic.h" />
     <ClInclude Include="Graph.h" />
     <ClInclude Include="KeyReader.h" />
+    <ClInclude Include="MachineGimmic.h" />
     <ClInclude Include="MouseReader.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Room.h" />

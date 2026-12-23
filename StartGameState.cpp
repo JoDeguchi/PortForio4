@@ -21,8 +21,10 @@ void StartGameState::Init()
 {
 	//	マップ（背景）
 	room.Init();
-	// ギミック
-	gimmic.Init();
+	// ボタンギミック
+	buttonGimmic.Init();
+	//	マシンギミック
+	machine.Init();
 	//	プレイヤー
 	player = Player(200, 500);
 	//	敵（仮）
@@ -48,10 +50,11 @@ void StartGameState::Update()
 {
 	//	必要ないけどデバッグ用
 	room.Update();
+	machine.Update();
 	//	プレイヤーの移動WASD
 	player.Move();
 	// ギミック更新
-	gimmic.Update(player.GetX(), player.GetY());
+	buttonGimmic.Update(player.GetX(), player.GetY());
 
 
 	// 左クリックで発射開始
@@ -100,8 +103,10 @@ void StartGameState::Draw()
 {
 	//	背景マップ
 	room.Draw();
-	// ギミック
-	gimmic.Draw();
+	// ボタンギミック
+	buttonGimmic.Draw();
+	//	マシンギミック
+	machine.Draw();
 	//	プレイヤー
 	player.Draw();
 	//	敵

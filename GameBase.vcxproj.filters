@@ -52,7 +52,7 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>ソース ファイル\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Gimmic.cpp">
+    <ClCompile Include="ButtonGimmic.cpp">
       <Filter>ソース ファイル\Gimmic</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
@@ -63,6 +63,9 @@
     </ClCompile>
     <ClCompile Include="Collision.cpp">
       <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="MachineGimmic.cpp">
+      <Filter>ソース ファイル\Gimmic</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -99,7 +102,7 @@
     <ClInclude Include="Enemy.h">
       <Filter>ソース ファイル\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Gimmic.h">
+    <ClInclude Include="ButtonGimmic.h">
       <Filter>ソース ファイル\Gimmic</Filter>
     </ClInclude>
     <ClInclude Include="Bullet.h">
@@ -107,6 +110,9 @@
     </ClInclude>
     <ClInclude Include="Room.h">
       <Filter>ソース ファイル\Room</Filter>
+    </ClInclude>
+    <ClInclude Include="MachineGimmic.h">
+      <Filter>ソース ファイル\Gimmic</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

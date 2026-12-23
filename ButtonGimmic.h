@@ -2,7 +2,7 @@
 #include "DxLib.h"
 #include <vector>
 
-class Gimmic
+class ButtonGimmic
 {
 private:
 
@@ -55,15 +55,12 @@ private:
 
 public:
 
-    Gimmic() {};
-    ~Gimmic();
+    ButtonGimmic() {};
+    ~ButtonGimmic();
 
     void Init();
     //  ギミックボタンのあたり判定などギミックの更新処理
     void Update(int playerX, int playerY);
     void Draw() const;
-
-    // 押した色の表示
-    void DrawInputOrder() const;
 
 };

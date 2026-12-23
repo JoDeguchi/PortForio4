@@ -6,9 +6,10 @@
 #include "Graph.h"
 #include "Player.h"
 #include "Enemy.h"
-#include "Gimmic.h"
+#include "ButtonGimmic.h"
 #include "Bullet.h" 
 #include "Room.h"
+#include "MachineGimmic.h"
 
 class StartGameState :public GameState
 {
@@ -27,12 +28,14 @@ private:
     MouseReader mouse;    
     //  背景マップ
     Room room;
+    //  マシンギミック
+    MachineGimmic machine;
     //  プレイヤー
     Player player;     
     //  敵　複数体
     std::vector<Enemy> enemys;    
     //  ギミック
-    Gimmic gimmic;
+    ButtonGimmic buttonGimmic;
     //  弾
     std::vector<Bullet> bullets;   
     //  発射中フラグ
