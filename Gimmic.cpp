@@ -126,7 +126,6 @@ void Gimmic::UpdateFailedTimer()
     }
 }
 
-// 当たり判定
 bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
 {
     // ボタンの中心座標
@@ -138,15 +137,10 @@ bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
     float dy = (float)(playerY - centerY);
     float distance = sqrt(dx * dx + dy * dy);
 
-    // プレイヤーの半径
-    float playerRadius = 2.0f;
-    //  ボタンの半分（正方形）
-    float buttonRadius = button.width / 2.0f;
-
-    return distance <= playerRadius + buttonRadius;
+    //  いい感じの距離
+    return distance <=30;
 }
 
-//  あたり判定による処理
 void Gimmic::HandleButtonInput(int playerX,int playerY)
 {
     for (int i = 0; i < buttons.size(); i++)
@@ -170,8 +164,9 @@ void Gimmic::PressButton(int index)
     //  押したボタンが順番通りであっていたら
     if (index == correctAnser[currentStep])
     {
+        //  そのボタンを押した。にする
         buttons[index].pushed = true;
-        //  次へ
+        //  次のボタンへ
         currentStep++;
         //  すべて正解ならクリア
         if (currentStep >= 4)

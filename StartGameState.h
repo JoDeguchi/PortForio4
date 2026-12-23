@@ -35,8 +35,6 @@ private:
     Gimmic gimmic;
     //  弾
     std::vector<Bullet> bullets;   
-
-
     //  発射中フラグ
     bool isShooting = false;       
     //  連射間隔カウンタ

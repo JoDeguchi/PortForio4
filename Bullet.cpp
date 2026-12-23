@@ -1,5 +1,6 @@
 ﻿#include "Bullet.h"
 #include "Dxlib.h"
+#include "Config.h"
 
 namespace
 {
@@ -22,8 +23,9 @@ void Bullet::Update()
 	//	画像サイズ取得
 	int w, h;
 	GetDrawScreenSize(&w, &h);
-	// 画面外に出たら消す
-	if (x < -RADIUS || x > w + RADIUS || y < -RADIUS || y > h + RADIUS)
+
+	// 壁にあたったら消す
+	if (x < AREA_LEFT || x > AREA_RIGHT || y < AREA_TOP || y > AREA_BOTTOM)
 	{
 		wallHitAlive = false;
 	}

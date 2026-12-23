@@ -46,38 +46,46 @@ void StartGameState::Input()
 
 void StartGameState::Update()
 {
+	//	必要ないけどデバッグ用
+	room.Update();
 	//	プレイヤーの移動WASD
 	player.Move();
 	// ギミック更新
 	gimmic.Update(player.GetX(), player.GetY());
 
-	// 左クリックで発射開始、右クリックで解除
+
+	// 左クリックで発射開始
 	if (mouse.PressLeft())
 	{
 		isShooting = true;
+		//	マウス位置固定
 		aimX = mouse.GetX();
 		aimY = mouse.GetY();
 	}
+	//	右クリックで解除
 	if (mouse.PressRight()) isShooting = false;
 
-	//	０になったら発射
+	//	射撃までのクールダウンを減らす
 	if (shotCooldown > 0) shotCooldown--;
 
 	//	射撃可能のときかつクールダウンが０のとき
 	if (isShooting && shotCooldown <= 0)
 	{
-		//　照準固定する
+		//　照準ープレイヤー位置
 		float dx = (float)(aimX - player.GetX());
 		float dy = (float)(aimY - player.GetY());
 		//	ベクトル正規化
 		float len = std::sqrt(dx * dx + dy * dy);
-
-		if (len > 0.0f)   // カーソルがプレイヤーと重なっている時は撃たない
+		// カーソルがプレイヤーと重なっている時は撃たない
+		if (len > 0.0f)  
 		{
-			//	プレイヤーの手前から
-			bullets.emplace_back((float)player.GetX(), (float)player.GetY(),
+			// 弾を生成(速度を一定にするためにlenで方向ベクトル割る)
+			Bullet bullet((float)player.GetX(),(float)player.GetY(),
 				dx / len, dy / len);
-			//	クールダウンに
+
+			// 弾をvectorに追加
+			bullets.push_back(bullet);
+			//	クールダウンに戻す
 			shotCooldown = SHOT_INTERVAL;
 		}
 	}
@@ -104,7 +112,8 @@ void StartGameState::Draw()
 	// 弾
 	for (const auto& b : bullets) b.Draw();
 
-	// 照準（発射中は赤、停止中は白）
+	// 照準
+	//	isShootingがtrueのときはaim、falseのときはmouse.Get()
 	int mx = isShooting ? aimX : mouse.GetX();
 	int my = isShooting ? aimY : mouse.GetY();
 
