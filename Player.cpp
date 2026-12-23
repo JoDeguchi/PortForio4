@@ -5,14 +5,15 @@
 
 namespace
 {
+	//	プレイヤーの移動スピード
 	constexpr float MOVE_SPEED = 3.0f;
+	//	プレイヤーの半径
 	constexpr int PLAYER_RADIUS = 25;
 
-	//	移動可能範囲
-	constexpr int AREA_LEFT = 120;
-	constexpr int AREA_TOP = 250;
-	constexpr int AREA_RIGHT = 1550;
-	constexpr int AREA_BOTTOM = 770;
+	//	左右移動可能範囲
+	constexpr int AREA_LEFT = 120;		constexpr int AREA_RIGHT = 1550;
+	//	上下移動可能範囲
+	constexpr int AREA_TOP = 250; 		constexpr int AREA_BOTTOM = 770;
 }
 
 Player::Player(int x,int y)

@@ -8,7 +8,8 @@
 
 namespace
 {
-	constexpr int SHOT_INTERVAL = 20;   // 連射間隔（フレーム）
+	// 連射間隔
+	constexpr int SHOT_INTERVAL = 20;  
 }
 
 StartGameState::~StartGameState()
@@ -18,6 +19,7 @@ StartGameState::~StartGameState()
 
 void StartGameState::Init()
 {
+	//	マップ（背景）
 	room.Init();
 	// ギミック
 	gimmic.Init();
@@ -83,7 +85,7 @@ void StartGameState::Update()
 	// 弾の更新
 	for (auto& b : bullets) b.Update();
 	//	死んだ弾の削除
-	std::erase_if(bullets, [](const Bullet& b) { return !b.IsAlive(); });
+	std::erase_if(bullets, [](const Bullet& b) { return !b.IsWallHit(); });
 }
 
 void StartGameState::Draw()

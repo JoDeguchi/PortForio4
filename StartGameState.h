@@ -24,7 +24,9 @@ private:
     //  キー
     KeyReader key;
     //  マウス
-    MouseReader mouse;             
+    MouseReader mouse;    
+    //  背景マップ
+    Room room;
     //  プレイヤー
     Player player;     
     //  敵　複数体
@@ -33,13 +35,15 @@ private:
     Gimmic gimmic;
     //  弾
     std::vector<Bullet> bullets;   
-    bool isShooting = false;        //  発射中フラグ
-    int shotCooldown = 0;           //  連射間隔カウンタ
-    int aimX = 0;
-    int aimY = 0;
-    //  背景マップ
-    Room room;                     
 
+
+    //  発射中フラグ
+    bool isShooting = false;       
+    //  連射間隔カウンタ
+    int shotCooldown = 0;         
+    //  ターゲット集中
+    int aimX = 0;   int aimY = 0;
+                   
 public:
 
     StartGameState(GameManager* mgr)

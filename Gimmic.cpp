@@ -23,6 +23,28 @@ Gimmic::~Gimmic()
 // 初期化
 void Gimmic::Init()
 {
+    //  各ボタンにデータをいれる
+    LoadBottan();
+    //  失敗リセット
+    ResetProgress();
+
+    isClear = false;
+    failed = false;
+    failed_timer = 0;
+}
+
+void Gimmic::LoadBottan()
+{
+    //  再初期化時の画像開放
+    for (auto& button : buttons)
+    {
+        if (button.graph_hnd != -1)
+        {
+            DeleteGraph(button.graph_hnd);
+        }
+    }
+    buttons.clear();
+
     // ボタン画像４つのパス
     const char* files[4] =
     {
@@ -62,19 +84,114 @@ void Gimmic::Init()
             &button.width,
             &button.height
         );
-        //  ボタンが押されていない
-        button.pushed = false;
-
         //  以上の情報よりpush_backする
         buttons.push_back(button);
     }
-
-
-    currentStep = 0;
-    isClear = false;
-    failed = false;
-    failed_timer = 0;
 }
+
+
+
+void Gimmic::ResetProgress()
+{
+    //  ０から開始
+    currentStep = 0;
+
+    for (auto& button : buttons)
+    {
+        button.pushed = false;
+    }
+}
+
+
+// 更新処理
+void Gimmic::Update(int playerX, int playerY)
+{
+    //  ギミック解除済みなら関数から抜ける
+    if (isClear) return;
+    UpdateFailedTimer();
+    HandleButtonInput(playerX, playerY);
+}
+
+
+void Gimmic::UpdateFailedTimer()
+{
+    // 警告表示のカウントダウン
+    if (failed)
+    {
+        failed_timer--;
+        if (failed_timer <= 0)
+        {
+            failed = false;
+        }
+    }
+}
+
+// 当たり判定
+bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
+{
+    // ボタンの中心座標
+    int centerX = button.pos_x + button.width / 2;
+    int centerY = button.pos_y + button.height / 2;
+
+    // プレイヤーの中心とボタンの中心の距離
+    float dx = (float)(playerX - centerX);
+    float dy = (float)(playerY - centerY);
+    float distance = sqrt(dx * dx + dy * dy);
+
+    // プレイヤーの半径
+    float playerRadius = 2.0f;
+    //  ボタンの半分（正方形）
+    float buttonRadius = button.width / 2.0f;
+
+    return distance <= playerRadius + buttonRadius;
+}
+
+//  あたり判定による処理
+void Gimmic::HandleButtonInput(int playerX,int playerY)
+{
+    for (int i = 0; i < buttons.size(); i++)
+    {
+        //  書きやすく
+        const Button& button = buttons[i];
+        // 既に押されたボタンは無視して次のボタンを確認
+        if (button.pushed) continue;
+
+        if (CheckCollision(playerX, playerY, button))
+        {
+            PressButton(i);
+            break;
+        }
+    }
+}
+
+
+void Gimmic::PressButton(int index)
+{
+    //  押したボタンが順番通りであっていたら
+    if (index == correctAnser[currentStep])
+    {
+        buttons[index].pushed = true;
+        //  次へ
+        currentStep++;
+        //  すべて正解ならクリア
+        if (currentStep >= 4)
+        {
+            isClear = true;
+        }
+    }
+    else
+    {
+        //  失敗したらリセット
+        ResetProgress();
+
+        failed = true;
+        //  エラー背景にする
+        failed_timer = ERROR_TIMER;
+    }
+}
+
+
+
 
 void Gimmic::DrawInputOrder() const
 {
@@ -108,90 +225,6 @@ void Gimmic::DrawInputOrder() const
 
         DrawString(x, y + 50 + i * 50, text, GetColor(255, 255, 255));
     }
-}
-
-
-// 当たり判定
-bool Gimmic::CheckCollision(int playerX, int playerY, const Button& button)
-{
-    // ボタンの中心座標
-    int centerX = button.pos_x + button.width / 2;
-    int centerY = button.pos_y + button.height / 2;
-
-    // プレイヤーの中心とボタンの中心の距離
-    float dx = (float)(playerX - centerX);
-    float dy = (float)(playerY - centerY);
-
-    float distance = sqrt(dx * dx + dy * dy);
-
-    // プレイヤーの半径
-    float playerRadius = 2.0f;
-    //  ボタンの半分（正方形）
-    float buttonRadius = button.width / 2.0f;
-
-    return distance <= playerRadius + buttonRadius;
-}
-
-
-// 更新処理
-void Gimmic::Update(int playerX, int playerY)
-{
-    // 警告表示のカウントダウン
-    if (failed)
-    {
-        failed_timer--;
-        if (failed_timer <= 0)
-        {
-            failed = false;
-        }
-    }
-
-    //  ギミッククリア済みなら関数
-    if (isClear) { return; }
-
-    for (int i = 0; i < buttons.size(); i++)
-    {
-        //  短縮
-        Button& button = buttons[i];
-
-        // 既に押されたボタンは無視して次のボタンを確認
-        if (button.pushed) { continue; }
-
-        // プレイヤーが接触したか
-        if (CheckCollision(playerX, playerY, button))
-        {
-            // 正解の順番か確認
-            if (i == correctAnser[currentStep])
-            {
-                button.pushed = true;
-                currentStep++;
-
-                // 4つすべて押した
-                if (currentStep >= 4)
-                {
-                    isClear = true;
-                }
-            }
-            else
-            {
-                // 間違えたら最初から
-                currentStep = 0;
-
-                for (auto& b : buttons)
-                {
-                    b.pushed = false;
-                }
-
-                //  失敗演出
-                failed = true;
-                failed_timer = ERROR_TIMER;
-            }
-
-            break;
-        }
-    }
-
-  
 }
 
 
